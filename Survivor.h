@@ -11,6 +11,8 @@ class Survivor{
         int maxHealth;
         string name;
         string id;
+        string weapon;
+
         int currentHealth;
 
     public:
@@ -25,7 +27,8 @@ class Survivor{
 
         string getId();
         string getName();
-        void testing();
+        void showStats();
+        void addWeapon(string name);
 
         bool hasWeapon();
         bool isAlive();

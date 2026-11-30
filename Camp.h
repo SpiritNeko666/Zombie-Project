@@ -13,6 +13,7 @@ class Camp{
         Survivor**survivors;
         int arraySize;
         int numberOfSurvivors;
+        int supplies;
    //     int survivors;
 
     public:
@@ -21,6 +22,9 @@ class Camp{
         bool hasSurvivor(string id);
         void getSurvivor(string id);
         void printSurvivors();
+        void useSurvivor(string id);
+        void addSupplies(int amount);
+        int getSupplies();
         
         Camp();
         ~Camp();

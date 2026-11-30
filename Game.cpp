@@ -1,0 +1,118 @@
+#include <iostream>
+#include "Game.h"
+
+//#include <random>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+    Camp survivorCamp;
+
+    Survivor testSurvivor;
+ Survivor testSurvivor2;
+Game::Game(){
+   
+}
+
+
+void Game::createSurvivor(){
+    
+    Survivor *newSurvivor = new Survivor;
+    newSurvivor->setName();
+    if (!survivorCamp.addSurvivor(newSurvivor)) {
+        delete newSurvivor;
+    }
+}
+
+int Game::show(){
+    srand(static_cast<unsigned int>(time(0)));
+
+
+   survivorCamp.printSurvivors();
+
+
+
+
+
+
+    return 0;
+
+
+
+}
+
+
+int Game::loadMap(){
+
+    // When the program starts, it asks the user how big the map should be: a number of rows and a number of columns.
+    
+    
+
+
+
+    int rows = 10;
+    int columns = 10;
+    while(rows < 3 || columns < 3) {
+        cout << "How many rows? ";
+        cin >> rows;
+        cout << "How many columns? ";
+        cin >> columns;
+        if(rows < 3 || columns < 3) {
+            cout << "The map needs at least 3 rows and 3 columns." << endl;
+        }
+    }
+
+    Player player;
+    Room room(columns, rows, &player, &survivorCamp);
+
+    Item zombie('z', "zombie");
+    room.placeItem(&zombie, 4,2);
+    Item firstaid('a', "first aid");
+    room.placeItem(&firstaid, 2,2);
+
+
+    Item supplies('s', "supplies");
+    room.placeItem(&supplies, 5,7);
+
+
+
+   
+
+    bool isRunning = true;
+    while(isRunning) { // main game loop
+
+        room.draw();
+        player.printInventory();
+        
+        char input;
+        cout << endl << endl << "Please use the wasd keys to move or press q to return to the camp: ";
+        cin >> input;
+
+        if(input == 'q') {
+            
+
+            isRunning = false;
+        
+        }
+        
+        
+        else {
+            player.move(input, &room);
+        }
+
+    }
+    
+
+
+
+
+    survivorCamp.getSupplies();
+    
+    return 0;
+
+
+}
+        
+
+Game::~Game(){
+
+}

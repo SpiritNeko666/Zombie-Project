@@ -7,18 +7,21 @@ using namespace std;
 Camp::Camp(){
    this->arraySize = 4;
     this->numberOfSurvivors = 0;
+    this->supplies = 0;
+
     this->survivors = new Survivor*[4];
-
-
-
-
 }
-Camp::~Camp(){
 
+Camp::~Camp(){
+    delete[] survivors;
 }
 
 
 bool Camp::addSurvivor(Survivor *survivor){
+    if (survivor == nullptr) {
+        return false;
+    }
+
     if(this -> numberOfSurvivors >= this ->arraySize) {
         return false;
         
@@ -35,6 +38,7 @@ bool Camp::addSurvivor(Survivor *survivor){
     cout << "added survivor\n";
    // cout << "\n" << numberOfSurvivors;
     survivors[numberOfSurvivors - 1] = survivor;
+    cout << "Total survivors in camp: " << numberOfSurvivors << "\n";
 
 
     return true;
@@ -52,7 +56,7 @@ bool Camp::hasSurvivor(string id){
 
 void Camp::getSurvivor(string id){
 
-    cout << "What survivor will you use?: ";
+    cout << "What survivor are you looking for?: ";
     cin >> id;
     for (int i = 0; i < numberOfSurvivors; i++){
         if(survivors[i]->getName() == id){
@@ -78,3 +82,35 @@ void Camp::printSurvivors(){
     }
     cout << "Total survivors in camp: " << numberOfSurvivors << "\n";
 }
+
+void Camp::useSurvivor(string id){
+//Combat with a single zombie
+    cout << "What survivor is fighting: ";
+    cin >> id;
+    for (int i = 0; i < numberOfSurvivors; i++){
+        if(survivors[i]->getName() == id){
+            cout << "Using survivor: " << survivors[i]->getName() << "\n";
+            survivors[i]->removeHealth();
+            survivors[i]->isAlive();
+            return;
+        }
+    }
+    cout << "Survivor not found\n"; //vibe coded it just gave me this automaticly and i dont know how to turn it off
+
+
+
+}
+
+
+void Camp::addSupplies(int amount){
+
+    this->supplies +=amount;
+
+
+
+}
+int Camp::getSupplies(){
+    cout << "Total supplies in camp: " << this->supplies << "\n";
+    return this->supplies;
+
+}       

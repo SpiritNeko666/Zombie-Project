@@ -1,0 +1,19 @@
+#include <iostream>
+
+#ifndef ITEM_H
+#define ITEM_H
+
+class Camp;
+
+class Item {
+    private:
+        char id;
+        std::string name;
+    public:
+        static std::string getNameFromId(char id, Camp *camp);
+        Item(char id, std::string name);
+        char getId();
+        std::string getName();
+};
+
+#endif

@@ -1,24 +1,29 @@
-//player file for moving around map and collecting supplies. 
-//will take the stats of a picked survivor as the stats for the player so must be connected to camp to check what survivors are avaible and survivor to check the survivors info
+//A Player class holds the player's position.
+// Its move member function takes a key and the room, and moves the player only if the space in that direction isn't a wall.
+
+#include "Inventory.h"
+#include <iostream>
+
 #ifndef PLAYER_H
 #define PLAYER_H
 
+class Room;
 
-class Map;
-class Player{
+
+class Player {
     private:
+        void getItem(Room * r, int x, int y);
+        Inventory inventory;
         int x;
-        int y;
-        Map*map;
+        int y; 
 
     public:
-
         Player();
         ~Player();
-        int getx();
-        int gety();
-        bool move(char direction, Map*map);
-    
+        int getX();
+        int getY();
+        bool move(char direction, Room * room); 
+        void printInventory();
 };
 
 #endif
