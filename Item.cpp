@@ -15,12 +15,17 @@ char Item::getId() {
 std::string Item::getName() {
     return this->name;
 }
-
+std::string Item::choose(Camp * camp){
+Survivor *s = camp->getSurvivor("s");
+}
 std::string Item::getNameFromId(char id, Camp *camp) {
+
+        Survivor *s = camp->getSurvivor("s");
 
     
     if(id == 'b') {
-        return "bullet";
+        s->addWeapon("baseball bat");
+        return "bat";
     }
     if(id == 's') {
         if (camp != nullptr) {
@@ -34,9 +39,11 @@ std::string Item::getNameFromId(char id, Camp *camp) {
         return "gun";
     } if(id == 'z') {
     if (camp != nullptr) {
-            camp->useSurvivor("");
+            s->removeHealth();
+
+            //camp->useSurvivor(""); //old function that also works
         }
-        return "zombie";
+        return "";
     
 
     } if(id == 'a') {

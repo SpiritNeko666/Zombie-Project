@@ -14,6 +14,8 @@ class Item {
         Item(char id, std::string name);
         char getId();
         std::string getName();
+        std::string choose(Camp * camp);
+
 };
 
 #endif

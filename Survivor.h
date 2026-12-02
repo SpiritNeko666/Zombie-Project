@@ -4,6 +4,8 @@
 #include <iostream>
 using namespace std;
 
+class Weapon;
+
 class Survivor{
 
     private:
@@ -11,7 +13,7 @@ class Survivor{
         int maxHealth;
         string name;
         string id;
-        string weapon;
+        string survivorWeapon;
 
         int currentHealth;
 
@@ -27,8 +29,10 @@ class Survivor{
 
         string getId();
         string getName();
-        void showStats();
+        string showStats();
         void addWeapon(string name);
+        
+        string testWeapon(Weapon* weapon);
 
         bool hasWeapon();
         bool isAlive();

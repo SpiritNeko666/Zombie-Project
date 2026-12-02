@@ -1,12 +1,11 @@
 #include <iostream>
 #include "Game.h"
-
 //#include <random>
 #include <cstdlib>
 #include <ctime>
 using namespace std;
     Camp survivorCamp;
-
+    Weapon test;
     Survivor testSurvivor;
  Survivor testSurvivor2;
 Game::Game(){
@@ -18,34 +17,40 @@ void Game::createSurvivor(){
     
     Survivor *newSurvivor = new Survivor;
     newSurvivor->setName();
+
     if (!survivorCamp.addSurvivor(newSurvivor)) {
         delete newSurvivor;
     }
 }
 
-int Game::show(){
-    srand(static_cast<unsigned int>(time(0)));
 
+string Game::get(string index){
 
-   survivorCamp.printSurvivors();
+    Survivor *s = survivorCamp.getSurvivor(index);
+    
 
-
-
-
-
-
-    return 0;
+    
+    return "";
 
 
 
 }
 
+int Game::show(){
+    srand(static_cast<unsigned int>(time(0)));
+    
+    survivorCamp.printSurvivors();
+    return 0;
 
+}
 int Game::loadMap(){
 
     // When the program starts, it asks the user how big the map should be: a number of rows and a number of columns.
     
     
+    
+
+
 
 
 
@@ -72,7 +77,8 @@ int Game::loadMap(){
 
     Item supplies('s', "supplies");
     room.placeItem(&supplies, 5,7);
-
+    Item bat('b', "bat");
+    room.placeItem(&bat, 1,7);
 
 
    
@@ -89,7 +95,6 @@ int Game::loadMap(){
 
         if(input == 'q') {
             
-
             isRunning = false;
         
         }

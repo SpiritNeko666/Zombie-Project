@@ -8,11 +8,15 @@ class Weapon{
     private:
         int damage;
         string name;
-        
+        string weaponID;
 
     public:
         Weapon();
         ~Weapon();
+        string getName();
+        string getWeaponID();
+        int getDamage();
+        void baseballBat();
 };
 
 

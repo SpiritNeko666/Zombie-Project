@@ -2,11 +2,13 @@
 //if there is time might create defenses and simulate a zombie hoard attacking
 //will simulate if there is enough supplies for the survivors
 #include "Survivor.h"
+#include "Weapon.h"
+
 #include <iostream>
 using namespace std;
 #ifndef CAMP_H
 #define CAMP_H
-
+class Survivor;
 class Camp{
 
     private:
@@ -14,18 +16,31 @@ class Camp{
         int arraySize;
         int numberOfSurvivors;
         int supplies;
-   //     int survivors;
-
+        Weapon**weapons;
+        int numberOfWeapons;
+        int weaponArraySize;
     public:
         bool addSurvivor(Survivor * survivor);
         void removeSurvivor(string id);
         bool hasSurvivor(string id);
-        void getSurvivor(string id);
+        Survivor* getSurvivor(string id);
         void printSurvivors();
         void useSurvivor(string id);
+        
+        
+        void giveWeapon(string id, string weapon);
+        void hasWeapon(string weapon);
+        bool addWeapon(Weapon * weapon);
+
+        
+        
         void addSupplies(int amount);
         int getSupplies();
         
+
+
+
+
         Camp();
         ~Camp();
 

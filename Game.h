@@ -5,6 +5,7 @@
 #include "Player.h"
 #include "Room.h"
 #include "Item.h"
+
 #include <iostream>
 using namespace std;
 #ifndef GAME_H
@@ -16,8 +17,9 @@ class Game{
         
 
     public:
-        int show();
+        string get(string index);
         int loadMap();
+        int show();
         void createSurvivor();
         Game();
         ~Game();

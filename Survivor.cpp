@@ -16,7 +16,7 @@ Survivor::Survivor(){
         this->name = name;
         this->id = id;
         this->currentHealth = this->maxHealth;
-        this->weapon = "";
+        this->survivorWeapon = "";
 
 }
 
@@ -38,10 +38,14 @@ string Survivor::getName(){
     return name;
 }
     
-void Survivor::showStats(){
+string Survivor::showStats(){
 cout << "\nSurvivor name: " << name;
 cout << "\nSurvivor skill: " << stats;
-cout << "\nSurvivor max Health: " << maxHealth;
+cout << "\nSurvivor max health: " << maxHealth;
+cout << "\nSurvivor current Health: " << currentHealth;
+
+cout << "\nSurvivor weapon: " << survivorWeapon;
+return "";
 }
 void Survivor::setName(){
     cout << "input your survivors new name: ";
@@ -90,16 +94,68 @@ bool Survivor::isAlive(){
 
 
 void Survivor::addWeapon(string name){
-    if (weapon == ""){
+    if (survivorWeapon == ""){
 
-        this->weapon = name;
+        this->survivorWeapon = name;
+        cout << "survivor has been given " <<survivorWeapon << "\n";
     }else{
         cout << "survivor has weapon";
     }
     
 }
 
-string getWeapon();
+
+
+
+
+string Survivor::getWeapon(){
+
+
+    return survivorWeapon;
+}
+
+
+string Survivor::testWeapon(Weapon* weapon){
+    if (survivorWeapon == ""){
+
+    this->survivorWeapon = weapon->getName();
+     cout << "survivor has been given " << survivorWeapon << "\n";
+    }
+    
+   
+
+
+    return "testing weapon";
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 string getId();
 

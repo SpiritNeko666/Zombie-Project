@@ -9,19 +9,52 @@ using namespace std;
 
 
 
-
-
-
 Weapon::Weapon(){
+        
         this->damage = rand() % 9 + 1;
-        this->name = name;
+        this->name = "name";
+        this->weaponID = weaponID;
+}
 
+ Weapon::~Weapon(){
+
+ }
+
+string Weapon::getName(){
+        cout << name;
+        return name;
+
+}
+
+void Weapon::baseballBat(){
+        this->name = "baseball bat";
+        this->weaponID = "baseball bat";
+        this->damage = 5;
 
 }
 
 
 
 
- Weapon::~Weapon(){
 
- }
+
+
+string Weapon::getWeaponID(){
+
+        return weaponID;
+
+}
+int Weapon::getDamage(){
+
+
+        return damage;
+}
+
+
+
+
+
+
+
+
+

@@ -1,5 +1,5 @@
 //#include "Survivor.h"
-//#include "Camp.h"
+#include "Weapon.h"
 //#include "Player.h"
 //#include "Room.h"
 //#include "Item.h"
@@ -14,15 +14,17 @@ using namespace std;
 
 
 int main(){
+    
 
     Game start;
     start.createSurvivor();
-    start.createSurvivor();
+    //start.get("");
     start.show();
 
-    start.loadMap();
+   start.loadMap();
     start.show();
 
+    
 
 
 

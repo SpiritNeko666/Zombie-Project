@@ -16,7 +16,6 @@
 
 class Player;
 class Camp;
-
 class Room {
     private:
         
@@ -28,7 +27,6 @@ class Room {
         int height;
         char ** map;
         Camp *camp;
-
         // 0x576873ABEF -> [#,#,#,#,#,#,#,#,#,#,#,#] the type of this would be: char *
         // 0x75873ABCDF -> [#, , , ,@, ,#, ,#, , ,#]
         // 0x758534BCDA -> [#, , , ,@, ,#, ,#, , ,#]
