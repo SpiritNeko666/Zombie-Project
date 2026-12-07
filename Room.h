@@ -16,6 +16,8 @@
 
 class Player;
 class Camp;
+class Survivor;
+class Zombies;
 class Room {
     private:
         
@@ -27,6 +29,10 @@ class Room {
         int height;
         char ** map;
         Camp *camp;
+        Survivor *selectedSurvivor;
+        Zombies *zombie;
+        int zombieX;
+        int zombieY;
         // 0x576873ABEF -> [#,#,#,#,#,#,#,#,#,#,#,#] the type of this would be: char *
         // 0x75873ABCDF -> [#, , , ,@, ,#, ,#, , ,#]
         // 0x758534BCDA -> [#, , , ,@, ,#, ,#, , ,#]
@@ -44,12 +50,15 @@ class Room {
 
     public:
 
-        Room(int x, int y, Player * player, Camp *camp); // allocate the map
+        Room(int x, int y, Player * player, Camp *camp, Survivor *selectedSurvivor); // allocate the map
         ~Room(); // deallocate the map
         void draw();
         char tileAt(int x, int y);
         bool canMove(int x, int y);
         void placeItem(Item * i, int x, int y);
+        void placeZombie(Zombies *zombie, int x, int y);
+        bool hasZombieAt(int x, int y);
+        void interactWithZombie(int x, int y);
         Item takeItem(int x, int y);
 };
 

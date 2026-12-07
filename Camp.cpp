@@ -128,7 +128,7 @@ void Camp::giveWeapon(string id, string weapon){
         if(survivors[i]->getName() == id){
 
             survivors[i]->addWeapon(weapon);
-            
+
 
         }
 

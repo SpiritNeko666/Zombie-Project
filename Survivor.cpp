@@ -1,7 +1,6 @@
-#include "Survivor.h"
 #include <iostream>
 #include "Weapon.h"
-
+#include "Survivor.h"
 //#include <random>
 #include <cstdlib>
 #include <ctime>
@@ -17,6 +16,7 @@ Survivor::Survivor(){
         this->id = id;
         this->currentHealth = this->maxHealth;
         this->survivorWeapon = "";
+        this->weaponDamage = 0;
 
 }
 
@@ -44,7 +44,7 @@ cout << "\nSurvivor skill: " << stats;
 cout << "\nSurvivor max health: " << maxHealth;
 cout << "\nSurvivor current Health: " << currentHealth;
 
-cout << "\nSurvivor weapon: " << survivorWeapon;
+cout << "\nSurvivor weapon: " << survivorWeapon << " damage: " << weaponDamage << "\n";
 return "";
 }
 void Survivor::setName(){
@@ -67,7 +67,7 @@ void Survivor::healHealth(){
 void Survivor::removeHealth(){
     if(currentHealth > 0){
 
-    currentHealth = currentHealth - 20 + stats; 
+    currentHealth = currentHealth - 20 + stats + weaponDamage;
 
     cout << currentHealth << "\n";
     } else { 
@@ -97,6 +97,11 @@ void Survivor::addWeapon(string name){
     if (survivorWeapon == ""){
 
         this->survivorWeapon = name;
+        if (name == "baseball bat") {
+            this->weaponDamage = 5;
+        } else if (name == "katana") {
+            this->weaponDamage = 10;
+        }
         cout << "survivor has been given " <<survivorWeapon << "\n";
     }else{
         cout << "survivor has weapon";
@@ -115,15 +120,16 @@ string Survivor::getWeapon(){
 }
 
 
+
 string Survivor::testWeapon(Weapon* weapon){
-    if (survivorWeapon == ""){
+    if (survivorWeapon == "" && weapon != nullptr){
 
     this->survivorWeapon = weapon->getName();
+    this->weaponDamage = weapon->getDamage();
      cout << "survivor has been given " << survivorWeapon << "\n";
     }
     
    
-
 
     return "testing weapon";
 }

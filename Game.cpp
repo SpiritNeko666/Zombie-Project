@@ -1,5 +1,6 @@
 #include <iostream>
 #include "Game.h"
+#include "Zombies.h"
 //#include <random>
 #include <cstdlib>
 #include <ctime>
@@ -45,6 +46,12 @@ int Game::show(){
 }
 int Game::loadMap(){
 
+    cout << "Loading Map...\n\n";
+    Survivor *selectedSurvivor = survivorCamp.getSurvivor(""); // chooses survivor for everything 
+    if (selectedSurvivor == nullptr) {
+        return 1;
+    }
+
     // When the program starts, it asks the user how big the map should be: a number of rows and a number of columns.
     
     
@@ -67,10 +74,10 @@ int Game::loadMap(){
     }
 
     Player player;
-    Room room(columns, rows, &player, &survivorCamp);
+    Room room(columns, rows, &player, &survivorCamp, selectedSurvivor);
 
-    Item zombie('z', "zombie");
-    room.placeItem(&zombie, 4,2);
+    Zombies zombie('z', "zombie");
+    room.placeZombie(&zombie, 4,2);
     Item firstaid('a', "first aid");
     room.placeItem(&firstaid, 2,2);
 
@@ -87,6 +94,7 @@ int Game::loadMap(){
     while(isRunning) { // main game loop
 
         room.draw();
+        selectedSurvivor->showStats();
         player.printInventory();
         
         char input;

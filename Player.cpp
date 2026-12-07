@@ -71,6 +71,11 @@ bool Player::move(char direction, Room * room) {
 }
 
 void Player::getItem(Room * r, int x, int y) {
+    if (r->hasZombieAt(x, y)) {
+        r->interactWithZombie(x, y);
+        return;
+    }
+
     Item itemFromMap = r->takeItem(x, y);
     Item * item = new Item(itemFromMap.getId(), itemFromMap.getName());
     this->inventory.addItem(item);

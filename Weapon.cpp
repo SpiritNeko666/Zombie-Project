@@ -33,6 +33,13 @@ void Weapon::baseballBat(){
 
 }
 
+void Weapon::katana(){
+        this->name = "katana";
+        this->weaponID = "katana"; //vibe code copy and pasted previous code i already made i could have done that
+        this->damage = 10;
+
+}
+
 
 
 

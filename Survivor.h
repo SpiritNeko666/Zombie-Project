@@ -16,6 +16,7 @@ class Survivor{
         string survivorWeapon;
 
         int currentHealth;
+        int weaponDamage;
 
     public:
         Survivor();

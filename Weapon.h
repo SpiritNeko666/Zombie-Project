@@ -17,6 +17,8 @@ class Weapon{
         string getWeaponID();
         int getDamage();
         void baseballBat();
+        void katana();
+
 };
 
 

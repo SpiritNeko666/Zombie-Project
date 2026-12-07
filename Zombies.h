@@ -6,6 +6,7 @@
 #define ZOMBIES_H
 using namespace std;
 
+class Survivor;
 
 class Zombies{
     
@@ -17,7 +18,7 @@ class Zombies{
         Zombies(char id, string name);
         char getId();
         string getName();
-
+        void attack(Survivor *survivor);
 
 
 };

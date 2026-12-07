@@ -2,6 +2,7 @@
 #include "Player.h"
 #include "Item.h"
 #include "Game.h"
+#include "Zombies.h"
 
 #include <iostream>
 #include <cstdlib>
@@ -9,10 +10,14 @@
 using namespace std;
 
 
-Room::Room(int x, int y, Player * player, Camp *camp) {
+Room::Room(int x, int y, Player * player, Camp *camp, Survivor *selectedSurvivor) {
 
     this->player = player;
     this->camp = camp;
+    this->selectedSurvivor = selectedSurvivor;
+    this->zombie = nullptr;
+    this->zombieX = -1;
+    this->zombieY = -1;
 
     this->width = x;
     this->height = y;
@@ -61,6 +66,8 @@ void Room::draw() {
         for(int innerCounter = 0; innerCounter < width; innerCounter++) { // check if the player is on this spot
             if(this->player->getX() == innerCounter && this->player->getY() == outerCounter) {
                 cout << '@';
+            } else if (hasZombieAt(innerCounter, outerCounter)) {
+                cout << zombie->getId();
             } else {
                 cout << this->map[outerCounter][innerCounter];
             }
@@ -74,12 +81,33 @@ void Room::placeItem(Item * i, int x, int y) {
 
 }
 
+void Room::placeZombie(Zombies *zombie, int x, int y) {
+    this->zombie = zombie;
+    this->zombieX = x;
+    this->zombieY = y;
+    this->map[y][x] = ' ';
+}
+
+bool Room::hasZombieAt(int x, int y) {
+    return zombie != nullptr && x == zombieX && y == zombieY;
+}
+
+void Room::interactWithZombie(int x, int y) {
+    if (hasZombieAt(x, y)) {
+        zombie->attack(selectedSurvivor);
+        zombie = nullptr;
+    }
+}
+
 Item Room::takeItem(int x, int y) {
-    Item newItem(this->map[y][x], Item::getNameFromId(this->map[y][x], this->camp));
+    Item newItem(this->map[y][x], Item::getNameFromId(this->map[y][x], this->camp, this->selectedSurvivor));
     this->map[y][x] = ' ';
     return newItem;
 }
 
 char Room::tileAt(int x, int y) {
+    if (hasZombieAt(x, y)) {
+        return zombie->getId();
+    }
     return this->map[y][x];
 }

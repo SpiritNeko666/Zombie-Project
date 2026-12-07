@@ -17,12 +17,15 @@ int main(){
     
 
     Game start;
+
+for(int i = 0; i < 2; i++){
     start.createSurvivor();
     //start.get("");
     start.show();
 
    start.loadMap();
-    start.show();
+    
+}
 
     
 
