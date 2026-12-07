@@ -5,6 +5,7 @@
 using namespace std;
 
 class Weapon;
+class Camp;
 
 class Survivor{
 
@@ -31,7 +32,8 @@ class Survivor{
         string getId();
         string getName();
         string showStats();
-        void addWeapon(string name);
+        void addWeapon(string name, Camp *camp);
+        bool equipWeapon(Weapon *weapon, Camp *camp);
         
         string testWeapon(Weapon* weapon);
 

@@ -31,6 +31,7 @@ class Camp{
         void giveWeapon(string id, string weapon);
         void hasWeapon(string weapon);
         bool addWeapon(Weapon * weapon);
+        void printWeapons();
 
         
         

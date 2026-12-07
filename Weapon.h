@@ -12,6 +12,7 @@ class Weapon{
 
     public:
         Weapon();
+        Weapon(string name, int damage);
         ~Weapon();
         string getName();
         string getWeaponID();

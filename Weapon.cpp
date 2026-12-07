@@ -16,6 +16,12 @@ Weapon::Weapon(){
         this->weaponID = weaponID;
 }
 
+Weapon::Weapon(string name, int damage){
+        this->damage = damage;
+        this->name = name;
+        this->weaponID = name;
+}
+
  Weapon::~Weapon(){
 
  }

@@ -22,8 +22,16 @@ return "";
 
 std::string Item::getNameFromId(char id, Camp *camp, Survivor *selectedSurvivor) {
     if(id == 'b') {
-        selectedSurvivor->addWeapon("baseball bat");
+        if (selectedSurvivor != nullptr) {
+            selectedSurvivor->addWeapon("baseball bat", camp);
+        }
         return "bat";
+    }
+    if(id == 'k') {
+        if (selectedSurvivor != nullptr) {
+            selectedSurvivor->addWeapon("katana", camp);
+        }
+        return "katana";
     }
     if(id == 's') {
         if (camp != nullptr) {

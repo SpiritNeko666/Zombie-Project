@@ -86,7 +86,8 @@ int Game::loadMap(){
     room.placeItem(&supplies, 5,7);
     Item bat('b', "bat");
     room.placeItem(&bat, 1,7);
-
+    Item katana('k', "katana");
+    room.placeItem(&katana, 2,7);
 
    
 
@@ -119,6 +120,7 @@ int Game::loadMap(){
 
 
     survivorCamp.getSupplies();
+    survivorCamp.printWeapons();
     
     return 0;
 

@@ -77,6 +77,10 @@ void Player::getItem(Room * r, int x, int y) {
     }
 
     Item itemFromMap = r->takeItem(x, y);
+    if (itemFromMap.getId() == 'b' || itemFromMap.getId() == 'k') {
+        return;
+    }
+
     Item * item = new Item(itemFromMap.getId(), itemFromMap.getName());
     this->inventory.addItem(item);
 }

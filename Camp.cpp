@@ -20,6 +20,10 @@ Camp::Camp(){
 }
 
 Camp::~Camp(){
+    for (int i = 0; i < numberOfWeapons; i++) {
+        delete weapons[i];
+    }
+    delete[] weapons;
     delete[] survivors;
 }
 
@@ -97,16 +101,34 @@ bool Camp::addWeapon(Weapon * weapon){
     }
 
     if(this -> numberOfWeapons >= this ->weaponArraySize) {
-        return false;
-        
+        int newArraySize = this->weaponArraySize * 2;
+        Weapon **newWeapons = new Weapon*[newArraySize];
+        for (int i = 0; i < this->numberOfWeapons; i++) {
+            newWeapons[i] = this->weapons[i];
+        }
+        delete[] this->weapons;
+        this->weapons = newWeapons;
+        this->weaponArraySize = newArraySize;
     }
     
+    this->weapons[this->numberOfWeapons] = new Weapon(*weapon);
     this->numberOfWeapons += 1;
-    weapons[numberOfWeapons - 1] = weapon;
-    //cout << "added weapon" << weapon->getName() << "\n";
-    
+    cout << "Stored " << weapon->getWeaponID() << " in the camp.\n";
     return true;
 
+}
+
+void Camp::printWeapons(){
+    if (numberOfWeapons == 0) {
+        cout << "No weapons are stored in the camp.\n";
+        return;
+    }
+
+    cout << "Weapons stored in the camp:\n";
+    for (int i = 0; i < numberOfWeapons; i++) {
+        cout << i + 1 << ". " << weapons[i]->getWeaponID()
+             << " (damage: " << weapons[i]->getDamage() << ")\n";
+    }
 }
 
 
@@ -121,19 +143,31 @@ void Camp::hasWeapon(string id){
 
 void Camp::giveWeapon(string id, string weapon){
 
+    printWeapons();
     cout << "what survivor will take the weapon: ";
     cin >> id;
 
     for (int i = 0; i < numberOfSurvivors; i++){
         if(survivors[i]->getName() == id){
+            for (int weaponIndex = 0; weaponIndex < numberOfWeapons; weaponIndex++) {
+                if (weapons[weaponIndex]->getWeaponID() == weapon) {
+                    Weapon *selectedWeapon = weapons[weaponIndex];
+                    for (int j = weaponIndex + 1; j < numberOfWeapons; j++) {
+                        weapons[j - 1] = weapons[j];
+                    }
+                    numberOfWeapons -= 1;
 
-            survivors[i]->addWeapon(weapon);
-
-
+                    survivors[i]->equipWeapon(selectedWeapon, this);
+                    delete selectedWeapon;
+                    return;
+                }
+            }
+            cout << "That weapon is not stored in the camp.\n";
+            return;
         }
-
-
     }
+
+    cout << "Survivor not found\n";
 }
 
 
